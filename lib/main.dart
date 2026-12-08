@@ -14,23 +14,26 @@ class HomePage extends StatelessWidget {
       home: Scaffold(
         body: Center(
           child: FutureBuilder(
-            future: getUser(5),
+            future: getUsers(),
             builder: (context, snapshot) {
               if (snapshot.hasError) {
                 return Container(width: 200, height: 200, color: Colors.red);
               } else if (snapshot.connectionState == ConnectionState.waiting) {
                 return CircularProgressIndicator();
               } else if (snapshot.hasData) {
-                final user = snapshot.data!;
-                return Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('Name: ${user.name}'),
-                    Text('Email: ${user.email}'),
-                    Text('Phone: ${user.phone}'),
-                    Text('City: ${user.address.city}'),
-                    Text('Company: ${user.company.name}'),
-                  ],
+                final users = snapshot.data!;
+                return ListView.builder(
+                  itemCount: users.length,
+                  itemBuilder: (context, index) {
+                    final user = users[index];
+                    return Card(
+                      margin: EdgeInsetsDirectional.all(7),
+                      child: ListTile(
+                        title: Text(user.name),
+                        subtitle: Text(user.email),
+                      ),
+                    );
+                  },
                 );
               } else {
                 return Text("no data");
