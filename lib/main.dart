@@ -1,8 +1,7 @@
-import 'package:intro_to_restapi/service/todo_service.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:intro_to_restapi/service/user_service.dart';
 
-void main(List<String> args) async {
-  await getPost();
+void main(List<String> args) {
   runApp(HomePage());
 }
 
@@ -15,22 +14,22 @@ class HomePage extends StatelessWidget {
       home: Scaffold(
         body: Center(
           child: FutureBuilder(
-            future: getTodo(1),
+            future: getUser(5),
             builder: (context, snapshot) {
               if (snapshot.hasError) {
                 return Container(width: 200, height: 200, color: Colors.red);
               } else if (snapshot.connectionState == ConnectionState.waiting) {
                 return CircularProgressIndicator();
               } else if (snapshot.hasData) {
-                final todo = snapshot.data!;
+                final user = snapshot.data!;
                 return Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(todo.title),
-                    Icon(
-                      todo.completed ? Icons.check : Icons.close,
-                      color: todo.completed ? Colors.green : Colors.red,
-                    ),
+                    Text('Name: ${user.name}'),
+                    Text('Email: ${user.email}'),
+                    Text('Phone: ${user.phone}'),
+                    Text('City: ${user.address.city}'),
+                    Text('Company: ${user.company.name}'),
                   ],
                 );
               } else {
