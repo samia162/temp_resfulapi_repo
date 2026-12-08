@@ -1,23 +1,14 @@
 import 'dart:convert';
 
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-class TodoModel {
+class PostModel {
   int id;
   String title;
   String body;
-  TodoModel({
-    required this.id,
-    required this.title,
-    required this.body,
-  });
+  PostModel({required this.id, required this.title, required this.body});
 
-
-  TodoModel copyWith({
-    int? id,
-    String? title,
-    String? body,
-  }) {
-    return TodoModel(
+  PostModel copyWith({int? id, String? title, String? body}) {
+    return PostModel(
       id: id ?? this.id,
       title: title ?? this.title,
       body: body ?? this.body,
@@ -25,15 +16,11 @@ class TodoModel {
   }
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'title': title,
-      'body': body,
-    };
+    return <String, dynamic>{'id': id, 'title': title, 'body': body};
   }
 
-  factory TodoModel.fromMap(Map<String, dynamic> map) {
-    return TodoModel(
+  factory PostModel.fromMap(Map<String, dynamic> map) {
+    return PostModel(
       id: map['id'] as int,
       title: map['title'] as String,
       body: map['body'] as String,
@@ -42,19 +29,17 @@ class TodoModel {
 
   String toJson() => json.encode(toMap());
 
-  factory TodoModel.fromJson(String source) => TodoModel.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory PostModel.fromJson(String source) =>
+      PostModel.fromMap(json.decode(source) as Map<String, dynamic>);
 
   @override
   String toString() => 'TodoModel(id: $id, title: $title, body: $body)';
 
   @override
-  bool operator ==(covariant TodoModel other) {
+  bool operator ==(covariant PostModel other) {
     if (identical(this, other)) return true;
-  
-    return 
-      other.id == id &&
-      other.title == title &&
-      other.body == body;
+
+    return other.id == id && other.title == title && other.body == body;
   }
 
   @override
