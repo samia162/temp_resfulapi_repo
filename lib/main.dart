@@ -15,14 +15,26 @@ class HomePage extends StatelessWidget {
       home: Scaffold(
         body: Center(
           child: FutureBuilder(
-            future: getPost(),
+            future: getTodo(1),
             builder: (context, snapshot) {
               if (snapshot.hasError) {
                 return Container(width: 200, height: 200, color: Colors.red);
               } else if (snapshot.connectionState == ConnectionState.waiting) {
                 return CircularProgressIndicator();
+              } else if (snapshot.hasData) {
+                final todo = snapshot.data!;
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(todo.title),
+                    Icon(
+                      todo.completed ? Icons.check : Icons.close,
+                      color: todo.completed ? Colors.green : Colors.red,
+                    ),
+                  ],
+                );
               } else {
-                return Text(snapshot.data!.title);
+                return Text("no data");
               }
             },
           ),
