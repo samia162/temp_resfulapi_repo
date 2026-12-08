@@ -15,7 +15,7 @@ class TodoModel {
 
   TodoModel copyWith({int? userid,int? id, String? title, bool? completed}) {
     return TodoModel(
-      userId: userid ?? this.userId,
+      userId: userid ?? userId,
       id: id ?? this.id,
       title: title ?? this.title,
       completed: completed ?? this.completed,
