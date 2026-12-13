@@ -1,17 +1,23 @@
 import 'package:auth_flow/service/login_service.dart';
 import 'package:auth_flow/service/user_service.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final preference = await SharedPreferences.getInstance();
+  final savedToken = preference.getString('token');
+  final hasToken = savedToken != null && savedToken.isNotEmpty;
+  runApp(MyApp(hasToken: hasToken));
 }
 
 class MyApp extends StatelessWidget {
-  const new({super.key});
+  final bool hasToken;
+  const new({super.key, required this.hasToken});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: token.isEmpty ? LogInPage() : UserInfoPage());
+    return MaterialApp(home: hasToken ? UserInfoPage() : LogInPage());
   }
 }
 
@@ -47,7 +53,7 @@ class LogInPage extends StatelessWidget {
               ElevatedButton(
                 onPressed: () async {
                   if (await login(username.text, password.text)) {
-                    Navigator.push(
+                    Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (context) => UserInfoPage()),
                     );
@@ -78,7 +84,25 @@ class UserInfoPage extends StatelessWidget {
           future: getUser(),
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              return Text(snapshot.data!.email);
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(snapshot.data!.email),
+                  SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: () async {
+                      final preference = await SharedPreferences.getInstance();
+                      await preference.remove('token');
+
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => LogInPage()),
+                      );
+                    },
+                    child: Text("logout"),
+                  ),
+                ],
+              );
             } else {
               return CircularProgressIndicator();
             }

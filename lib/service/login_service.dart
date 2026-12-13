@@ -1,6 +1,7 @@
+import 'package:dio/dio.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 
- import 'package:dio/dio.dart';
 String token= "";
 Future<bool> login(String username,String password)async{
 Dio dio = Dio();
@@ -10,8 +11,12 @@ try {
   "password":password
 });
 token=response.data['accessToken'];
-
 print(response.data);
+token = response.data['accessToken'];
+
+final preference = await SharedPreferences.getInstance();
+await preference.setString('token', token);
+
 return true;
 } catch (e) {
   print(e);
