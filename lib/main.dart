@@ -1,12 +1,16 @@
-import 'package:auth_flow/service/login_service.dart';
-import 'package:auth_flow/service/user_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:auth_flow/service/token_storage.dart';
+import 'package:auth_flow/locator.dart';
+import 'package:auth_flow/service/auth_service.dart';
+import 'package:auth_flow/model/user_model.dart';
+import "package:auth_flow/service/user_service.dart";
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final tokenStorage = TokenStorage();
-  final savedToken = await tokenStorage.getToken();
+  setupLocator();
+  tokenStorage.getToken();
+  final savedToken = await locator<TokenStorage>().getToken();
+
   final hasToken = savedToken != null && savedToken.isNotEmpty;
   runApp(MyApp(hasToken: hasToken));
 }
@@ -52,7 +56,12 @@ class LogInPage extends StatelessWidget {
               ),
               ElevatedButton(
                 onPressed: () async {
-                  if (await login(username.text, password.text)) {
+                  if (await locator<AuthService>().login(
+                    username.text,
+                    password.text,
+                  ))
+                  
+                  {
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (context) => UserInfoPage()),
@@ -80,8 +89,8 @@ class UserInfoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: FutureBuilder(
-          future: getUser(),
+        child: FutureBuilder<UserModel>(
+          future: locator<UserService>().getUser(),
           builder: (context, snapshot) {
             if (snapshot.hasData) {
               return Column(
@@ -91,8 +100,8 @@ class UserInfoPage extends StatelessWidget {
                   SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: () async {
-                      final tokenStorage = TokenStorage();
-                      await tokenStorage.deleteToken();
+                    
+                      await locator<AuthService>().logout();
 
                       Navigator.pushReplacement(
                         context,
