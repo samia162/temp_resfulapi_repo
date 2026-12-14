@@ -9,3 +9,15 @@ level 1:
 making main async allows for use await , because load data from local storage takes time.
 WidgetsFlutterBinding: channel between the device system and Dart code .. WidgetsFlutterBinding.ensureInitialized(): beacause shared preferences needs to communicate with the system and use await so this channel to pre configuration.
 
+
+level 2:
+1. in shared perferences data is stored in a text-based format that is not disigned to be encrypted or protected against being read on compromised divices
+Android: /data/data/package_mame/shared_prefs/file_name.xml
+IOS: app_sandbox/library/Preferences/bundle_id.plist
+
+2. flutter secure storage protect the data: data is encrypted before being written to the disk, and the encryption keys are kept completly isolated from the operating system and other applications 
+Keychain: encrypted vault is integrated into IOS system to store passwords and tokens with the highist level of security.. each application has its own dedicated and locked space managed by the kaychain.
+Keystore/ EncryptedSharedPreferences: EncryptedSharedPreferences is a secure and locked from shared preference ... asks for a key from keystore to lock the SharedPreferences's content and encrypt it for incomprehensible codes.
+
+3. data belong in secure storage: tokens _ API secrets 
+ data dont belong in secure storage: theme _ language 

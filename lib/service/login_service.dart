@@ -1,8 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
-
+import 'package:auth_flow/service/token_storage.dart';
 String token= "";
+final TokenStorage tokenStorage = TokenStorage();
 Future<bool> login(String username,String password)async{
 Dio dio = Dio();
 try {
@@ -12,10 +11,9 @@ try {
 });
 token=response.data['accessToken'];
 print(response.data);
-token = response.data['accessToken'];
 
-final preference = await SharedPreferences.getInstance();
-await preference.setString('token', token);
+await tokenStorage.saveToken(token);
+
 
 return true;
 } catch (e) {

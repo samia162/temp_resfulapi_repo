@@ -1,12 +1,11 @@
 import 'package:auth_flow/model/user_model.dart';
-import 'package:auth_flow/service/login_service.dart';
 import 'package:dio/dio.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:auth_flow/service/token_storage.dart';
 
+final TokenStorage tokenStorage = TokenStorage();
 Future<UserModel> getUser() async {
   Dio dio = Dio();
-  final preference = await SharedPreferences.getInstance();
-  final savedToken = preference.getString('token');
+  final savedToken = await tokenStorage.getToken();
   try {
     Response response = await dio.get("https://dummyjson.com/auth/me",
     

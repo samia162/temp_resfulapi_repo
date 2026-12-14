@@ -1,12 +1,12 @@
 import 'package:auth_flow/service/login_service.dart';
 import 'package:auth_flow/service/user_service.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:auth_flow/service/token_storage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final preference = await SharedPreferences.getInstance();
-  final savedToken = preference.getString('token');
+  final tokenStorage = TokenStorage();
+  final savedToken = await tokenStorage.getToken();
   final hasToken = savedToken != null && savedToken.isNotEmpty;
   runApp(MyApp(hasToken: hasToken));
 }
@@ -91,8 +91,8 @@ class UserInfoPage extends StatelessWidget {
                   SizedBox(height: 10),
                   ElevatedButton(
                     onPressed: () async {
-                      final preference = await SharedPreferences.getInstance();
-                      await preference.remove('token');
+                      final tokenStorage = TokenStorage();
+                      await tokenStorage.deleteToken();
 
                       Navigator.pushReplacement(
                         context,
