@@ -1,7 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-abstract class CounterState {}
+// abstract class CounterState {}
 
-class InitState extends CounterState {}
+// class InitState extends CounterState {}
 
 // class TheNumberIncrease extends CounterState {
 //   int number;
@@ -10,7 +10,6 @@ class InitState extends CounterState {}
 //   });
 // }
 
-
 // class TheNumberDecrease extends CounterState {
 //   int number;
 //   TheNumberDecrease({
@@ -18,12 +17,11 @@ class InitState extends CounterState {}
 //   });
 // }
 
-
 // class Zero extends CounterState {}
 
-class TheCounterChanged extends CounterState {
-  int counter;
-  TheCounterChanged({
-    required this.counter,
-  });
-}
+// class TheCounterChanged extends CounterState {
+//   int counter;
+//   TheCounterChanged({
+//     required this.counter,
+//   });
+// }
